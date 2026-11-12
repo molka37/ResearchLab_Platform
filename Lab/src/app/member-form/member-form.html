@@ -1,0 +1,40 @@
+<div class="form-container">
+  <h2>{{ memberId ? 'Modifier un membre' : 'Ajouter un membre' }}</h2>
+
+  <form (ngSubmit)="onSubmit()" #form="ngForm">
+
+    <mat-form-field appearance="outline">
+      <mat-label>CIN</mat-label>
+      <input matInput type="number" name="cin" #cin="ngModel"
+             [(ngModel)]="newMember.cin" required min="1">
+      @if (cin.invalid && cin.touched) {
+        <mat-error>Le CIN est obligatoire</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom</mat-label>
+      <input matInput type="text" name="name" #name="ngModel"
+             [(ngModel)]="newMember.name" required>
+      @if (name.invalid && name.touched) {
+        <mat-error>Le nom est obligatoire</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Type</mat-label>
+      <mat-select name="type" [(ngModel)]="newMember.type" required>
+        <mat-option value="student">Student</mat-option>
+        <mat-option value="teacher">Teacher</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        {{ memberId ? 'Enregistrer' : 'Ajouter' }}
+      </button>
+      <a mat-button routerLink="/member">Annuler</a>
+    </div>
+
+  </form>
+</div>

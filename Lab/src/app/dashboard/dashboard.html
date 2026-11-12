@@ -1,0 +1,63 @@
+<h2 class="page-title">Tableau de bord</h2>
+
+<div class="stats">
+  <mat-card class="stat-card members" appearance="raised">
+    <div class="icon"><mat-icon>supervised_user_circle</mat-icon></div>
+    <div class="info">
+      <span class="label">Members</span>
+      <span class="value">{{ Nb_Members }}</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="stat-card articles" appearance="raised">
+    <div class="icon"><mat-icon>gradient</mat-icon></div>
+    <div class="info">
+      <span class="label">Articles</span>
+      <span class="value">0</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="stat-card tools" appearance="raised">
+    <div class="icon"><mat-icon>settings</mat-icon></div>
+    <div class="info">
+      <span class="label">Tools</span>
+      <span class="value">0</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="stat-card events" appearance="raised">
+    <div class="icon"><mat-icon>event_note</mat-icon></div>
+    <div class="info">
+      <span class="label">Events</span>
+      <span class="value">{{ Nb_Events }}</span>
+    </div>
+  </mat-card>
+</div>
+
+<div class="charts">
+  <mat-card class="chart-card" appearance="raised">
+    <h3>Répartition des membres par type</h3>
+    <div class="chart-wrapper">
+      <canvas baseChart
+              [type]="'doughnut'"
+              [datasets]="chartData"
+              [labels]="chartLabels"
+              [options]="chartOptions">
+      </canvas>
+    </div>
+  </mat-card>
+
+  <mat-card class="chart-card" appearance="raised">
+    <h3>Nombre d'événements par lieu</h3>
+    <div class="chart-wrapper">
+      <canvas baseChart
+              [type]="'bar'"
+              [datasets]="barData"
+              [labels]="barLabels"
+              [options]="barOptions">
+      </canvas>
+    </div>
+  </mat-card>
+
+  
+</div>

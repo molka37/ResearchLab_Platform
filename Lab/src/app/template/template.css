@@ -1,0 +1,63 @@
+mat-sidenav-container {
+  min-height: 100vh;
+}
+
+/* Remplace Angular Flex Layout */
+[fxLayout] {
+  display: flex;
+}
+[fxLayout="row"] {
+  flex-direction: row;
+}
+[fxLayoutGap="16px"] {
+  gap: 16px;
+}
+[fxLayoutAlign="start center"] {
+  justify-content: flex-start;
+  align-items: center;
+}
+[fxLayoutAlign="center center"] {
+  justify-content: center;
+  align-items: center;
+}
+[fxFlex] {
+  flex: 1 1 0%;
+}
+
+/* Neutralise les marges en ligne du bouton utilisateur (85% / 5%) */
+mat-toolbar button.toolbar-button {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Classes utilitaires utilisées dans le template */
+.content {
+  display: block;
+}
+.mt-80 {
+  margin-top: 16px;
+}
+.mx-16 {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+/* Couleur de la barre (Material 3) */
+mat-toolbar {
+  --mat-toolbar-container-background-color: var(--mat-sys-primary);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
+
+  /* Boutons et icônes lisibles sur fond coloré */
+  --mat-icon-button-icon-color: var(--mat-sys-on-primary);
+  --mat-button-text-label-text-color: var(--mat-sys-on-primary);
+  --mat-text-button-label-text-color: var(--mat-sys-on-primary);
+}
+
+/* Cache l'avatar tant qu'il n'a pas d'image */
+img.avatar:not([src]) {
+  display: none;
+}
+::ng-deep mat-nav-list .mdc-list-item__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

@@ -1,0 +1,66 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    var(--mat-sys-primary-container, #ffd9e3),
+    var(--mat-sys-surface, #fff8f8)
+  );
+}
+
+form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 36px 32px 32px;
+  background: var(--mat-sys-surface, #fff);
+  border-radius: 20px;
+  border-top: 5px solid var(--mat-sys-primary, #bf0060);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Titre ajouté en CSS, sans toucher au HTML */
+form::before {
+  content: "Connexion";
+  display: block;
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--mat-sys-primary, #bf0060);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* Bouton Submit stylé, sans mat-flat-button */
+button[type="submit"] {
+  height: 48px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: var(--mat-sys-primary, #bf0060);
+  color: var(--mat-sys-on-primary, #fff);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: filter 0.2s, box-shadow 0.2s;
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button[type="submit"]:active {
+  filter: brightness(0.95);
+}

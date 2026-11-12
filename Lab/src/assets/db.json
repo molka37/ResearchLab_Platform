@@ -1,0 +1,113 @@
+{
+  "member": [
+    {
+      "cin": 1245789,
+      "name": "molka",
+      "type": "student",
+      "createDate": "12/12/2026",
+      "id": "12455"
+    },
+    {
+      "cin": 124579,
+      "name": "mmmm",
+      "type": "student",
+      "createDate": "12/12/2026",
+      "id": "12456"
+    },
+    {
+      "cin": 15684,
+      "name": "maha",
+      "type": "student",
+      "createDate": "30/09/2026",
+      "id": "Qh3u9F0fQiM"
+    },
+    {
+      "cin": 8646,
+      "name": "aaaa",
+      "type": "teacher",
+      "createDate": "14/10/2026",
+      "id": "IzWH8xqLc2Q"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "titre": "Journée scientifique du laboratoire",
+      "description": "Présentation des travaux de recherche des membres du laboratoire.",
+      "dateDebut": "2026-11-10T09:00:00",
+      "dateFin": "2026-11-10T17:00:00",
+      "lieu": "Sfax"
+    },
+    {
+      "id": "2",
+      "titre": "Séminaire IoT",
+      "description": "Séminaire autour de l'Internet des objets.",
+      "dateDebut": "2026-12-02T14:00:00",
+      "dateFin": "2026-12-02T16:00:00",
+      "lieu": "Sfax"
+    },
+    {
+      "id": "3",
+      "titre": "Atelier Angular",
+      "description": "Atelier pratique de développement Web avec Angular.",
+      "dateDebut": "2026-12-15T09:00:00",
+      "dateFin": "2026-12-15T12:00:00",
+      "lieu": "Tunis"
+    },
+    {
+      "id": "4",
+      "titre": "Conférence Intelligence Artificielle",
+      "description": "Conférence sur les applications de l'intelligence artificielle.",
+      "dateDebut": "2027-01-20T10:00:00",
+      "dateFin": "2027-01-20T16:00:00",
+      "lieu": "Sousse"
+    }
+  ],
+  "membreEvents": [
+    {
+      "id": "1",
+      "membreId": "1",
+      "eventId": "1"
+    },
+    {
+      "id": "2",
+      "membreId": "1",
+      "eventId": "2"
+    },
+    {
+      "id": "3",
+      "membreId": "1",
+      "eventId": "3"
+    },
+    {
+      "id": "4",
+      "membreId": "2",
+      "eventId": "1"
+    },
+    {
+      "id": "5",
+      "membreId": "2",
+      "eventId": "4"
+    },
+    {
+      "id": "6",
+      "membreId": "3",
+      "eventId": "2"
+    },
+    {
+      "id": "7",
+      "membreId": "4",
+      "eventId": "1"
+    },
+    {
+      "id": "8",
+      "membreId": "4",
+      "eventId": "3"
+    },
+    {
+      "id": "9",
+      "membreId": "4",
+      "eventId": "4"
+    }
+  ]
+}
