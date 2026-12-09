@@ -2,241 +2,195 @@
 
 **Plateforme de gestion des laboratoires de recherche**
 
-ResearchLab Platform est une application web dédiée à la gestion et à l'organisation des activités des laboratoires de recherche. Elle centralise les informations relatives aux membres, aux publications scientifiques, aux événements et aux outils disponibles au sein des laboratoires.
+ResearchLab Platform est une application web dédiée à la gestion et à l'organisation des activités d'un laboratoire de recherche : ses **membres** (étudiants et enseignants), leurs **publications**, leurs **outils** et les **événements** scientifiques.
 
-La plateforme repose sur une architecture distribuée basée sur les microservices Spring Boot, avec une interface utilisateur développée en Angular.
+Le backend suit une **architecture microservices** (Spring Boot / Spring Cloud) et le frontend est une application **Angular**.
 
-## 1. Objectifs du projet
-
-- Centraliser la gestion des informations des membres des laboratoires.
-- Gérer et consulter les publications scientifiques.
-- Organiser les événements et les activités scientifiques.
-- Répertorier les outils et les ressources des laboratoires.
-- Visualiser les données à travers des tableaux de bord interactifs.
-- Faciliter les échanges entre les différents services.
-- Fournir une interface web intuitive et ergonomique.
-
-## 2. Architecture du projet
-
-L'application adopte une architecture microservices basée sur Spring Boot et Spring Cloud.
-
-### Architecture globale
-
-```text
-                 ANGULAR FRONTEND
-                       |
-                    HTTP/REST
-                       |
-               SPRING CLOUD GATEWAY
-                    Port 9000
-                       |
-                 EUREKA SERVER
-                    Port 8761
-                       |
-          +------------+------------+
-          |            |            |
-          v            v            v
-       MEMBRE      PUBLICATION   EVENEMENT
-       SERVICE      SERVICE      SERVICE
-          |            |            |
-          +------------+------------+
-                       |
-                   OUTIL SERVICE
-
-              CONFIG SERVER
-                 Port 8888
-                       |
-                  GIT REPOSITORY
-```
-
-### Backend – Spring Boot Microservices
-
-L'architecture fonctionnelle repose sur quatre microservices :
-
-| Microservice | Responsabilité |
-|---|---|
-| Membre Service | Gestion des membres des laboratoires |
-| Publication Service | Gestion des publications scientifiques |
-| Événement Service | Gestion des événements scientifiques |
-| Outil Service | Gestion des outils et ressources |
-
-### Infrastructure Spring Cloud
-
-- **Spring Cloud Gateway :** point d'entrée unique pour les requêtes HTTP du frontend.
-- **Netflix Eureka :** enregistrement et découverte des microservices.
-- **Spring Cloud Config Server :** centralisation et distribution des configurations.
-- **Git :** gestion des fichiers de configuration.
-- **OpenFeign :** communication déclarative entre les microservices à travers des API REST.
-
-### Communication interservices
-
-OpenFeign facilite les interactions entre les différents microservices.
-
-Le Membre Service peut notamment récupérer les informations relatives aux publications, aux événements et aux outils à travers des appels REST vers les services correspondants.
-
-## 3. Frontend – Angular
-
-Le frontend est développé avec Angular et Angular Material.
-
-Principales fonctionnalités :
-
-- Interfaces CRUD pour la gestion des différentes entités.
-- Formulaires de création, modification et consultation.
-- Tableaux de bord interactifs avec Chart.js.
-- Navigation entre les différentes fonctionnalités.
-- Protection des routes avec Angular Route Guards.
-- Organisation du code en composants, modèles et services Angular.
-
-### Technologies frontend
-
-- Angular
-- TypeScript
-- Angular Material
-- HTML5 / CSS3
-- Chart.js
-- RxJS
-
-## 4. Technologies utilisées
-
-| Domaine | Technologies |
-|---|---|
-| Frontend | Angular, TypeScript |
-| UI | Angular Material |
-| Visualisation | Chart.js |
-| Backend | Java, Spring Boot |
-| Architecture | Microservices |
-| API Gateway | Spring Cloud Gateway |
-| Service Discovery | Netflix Eureka |
-| Configuration centralisée | Spring Cloud Config |
-| Versionnement des configurations | Git |
-| Communication interservices | OpenFeign |
-| Build | Maven |
-| IDE | IntelliJ IDEA, Visual Studio Code |
-
-## 5. Structure du repository
-
-```text
-ResearchLab_Platform/
-│
-├── Lab/                         # Angular Frontend
-│   ├── src/
-│   ├── public/
-│   ├── angular.json
-│   └── package.json
-│
-├── backend/
-│   │
-│   ├── ConfigServer/            # Spring Cloud Config Server
-│   │
-│   ├── registry-service/        # Eureka Discovery Server
-│   │
-│   ├── gateway-service/         # Spring Cloud Gateway
-│   │
-│   └── demo/                    # Functional Microservices
-│
-└── README.md
-```
-
-## 6. Installation et lancement
-
-### Prérequis
-
-- JDK 21
-- Maven
-- Node.js et npm
-- Angular CLI
-- Git
-- MySQL
-- IntelliJ IDEA ou un IDE équivalent
-
-### 1. Cloner le repository
-
-```bash
-git clone https://github.com/molka37/ResearchLab_Platform.git
-
-cd ResearchLab_Platform
-```
-
-### 2. Démarrer Config Server
-
-```powershell
-cd backend/ConfigServer
-
-.\mvnw.cmd spring-boot:run
-```
-
-Port : `8888`
-
-### 3. Démarrer Eureka Server
-
-```powershell
-cd backend/registry-service
-
-.\mvnw.cmd spring-boot:run
-```
-
-Dashboard Eureka :
-
-http://localhost:8761/
-
-### 4. Démarrer les microservices
-
-Lancer les quatre microservices fonctionnels depuis leurs projets Spring Boot respectifs.
-
-Chaque service utilise Config Server pour récupérer sa configuration et Eureka pour son enregistrement et sa découverte.
-
-### 5. Démarrer API Gateway
-
-```powershell
-cd backend/gateway-service
-
-.\mvnw.cmd spring-boot:run
-```
-
-Port : `9000`
-
-### 6. Démarrer Angular
-
-Dans un nouveau terminal :
-
-```bash
-cd Lab
-
-npm install
-
-ng serve
-```
-
-Accéder à l'application :
-
-http://localhost:4200/
-
-## 7. Ports des services
-
-| Composant | Port |
-|---|---:|
-| Angular | 4200 |
-| Config Server | 8888 |
-| Eureka Server | 8761 |
-| API Gateway | 9000 |
-| Membre Service | 8081 |
-
-Les ports des autres microservices sont définis dans leurs configurations respectives.
-
-## 8. Project Information
-
-| Information | Description |
-|---|---|
-| Project Name | ResearchLab Platform |
-| Domain | Research Laboratory Management |
-| Architecture | Microservices |
-| Backend | Java – Spring Boot – Spring Cloud |
-| Frontend | Angular – Angular Material |
-| Communication | REST API – OpenFeign |
-| Service Discovery | Netflix Eureka |
-| API Gateway | Spring Cloud Gateway |
-| Configuration | Spring Cloud Config – Git |
+> Projet réalisé dans le cadre du cours *Développement des applications Web basées sur les microservices* — ENIS.
 
 ---
 
-*ResearchLab Platform – Centralizing and simplifying research laboratory management.*
+## Fonctionnalités
+
+- **Membres** : ajout, modification, suppression d'étudiants et d'enseignants ; affectation d'un encadrant à un étudiant.
+- **Fiche membre complète** : un membre avec toutes ses publications, ses outils et ses événements, récupérés depuis les autres microservices.
+- **Publications** : gestion des articles, conférences, thèses… et affectation des auteurs.
+- **Outils** : gestion des outils développés (dépôts, logiciels) et affectation à un membre.
+- **Événements** : gestion des événements et inscription des membres.
+- **Tableau de bord** : statistiques et graphiques (membres par type, événements par lieu).
+- **Authentification** : connexion via Firebase, pages protégées.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    FRONT["Frontend Angular<br/>:4200"] -->|HTTP REST| GW["API Gateway<br/>:9000"]
+
+    GW --> MS["membre-service<br/>:8081"]
+    GW --> PS["publication-service<br/>:8082"]
+    GW --> OS["outil-service<br/>:8083"]
+    GW --> ES["evenement-service<br/>:8084"]
+
+    MS -. OpenFeign .-> PS
+    MS -. OpenFeign .-> OS
+    MS -. OpenFeign .-> ES
+
+    MS --- DB1[("membredb")]
+    PS --- DB2[("publication_db")]
+    OS --- DB3[("outil_db")]
+    ES --- DB4[("evenement_db")]
+
+    CFG["Config Server<br/>:8888"] -. configuration .-> GW & MS & PS & OS & ES
+    EUR["Eureka Registry<br/>:8761"] -. découverte .-> GW & MS & PS & OS & ES
+```
+
+### Services
+
+| Service | Port | Rôle | Base de données |
+|---|---|---|---|
+| `ConfigServer` | 8888 | Configuration centralisée (dossier `myconfig`, dépôt git) | — |
+| `registry-service` | 8761 | Annuaire Eureka : chaque service s'y enregistre | — |
+| `gateway-service` | 9000 | Point d'entrée unique, routage `lb://` et gestion du CORS | — |
+| `demo` (membre-service) | 8081 | Membres, étudiants, enseignants + liaisons | `membredb` |
+| `publication-service` | 8082 | Publications | `publication_db` |
+| `outil-service` | 8083 | Outils | `outil_db` |
+| `evenement-service` | 8084 | Événements | `evenement_db` |
+
+### Communication entre microservices
+
+Chaque microservice possède **sa propre base de données**. Les liens entre un membre et ses publications, outils ou événements sont stockés **dans le service membre**, sous forme d'identifiants, dans trois tables d'association :
+
+| Table | Clé composite |
+|---|---|
+| `membre_publication` | (`publication_id`, `auteur_id`) |
+| `membre_outil` | (`outil_id`, `membre_id`) |
+| `membre_evenement` | (`evenement_id`, `membre_id`) |
+
+Pour afficher les détails, le service membre appelle les autres services avec **OpenFeign** (`@FeignClient`). Les noms des services sont résolus par **Eureka**. Chaque proxy Feign possède un **fallback** (Resilience4j) : si un service est indisponible, les autres continuent de répondre.
+
+Exemple : `GET /membres/fullmember/2`
+
+1. Le service membre lit le membre 2 dans `membredb`.
+2. Il lit ses liens dans les tables d'association.
+3. Il appelle `GET /publications/{id}`, `GET /outils/{id}` et `GET /evenements/{id}` via Feign.
+4. Il renvoie le membre avec ses listes `pubs`, `outils` et `evenements`.
+
+---
+
+## Technologies
+
+**Backend**
+- Java 21 (17 pour les services d'infrastructure)
+- Spring Boot 4.1, Spring Cloud 2025.1
+- Spring Cloud Config, Netflix Eureka, Spring Cloud Gateway
+- OpenFeign, Resilience4j (circuit breaker)
+- Spring Data JPA / Hibernate, MySQL (MariaDB via XAMPP)
+- Lombok
+
+**Frontend**
+- Angular 22 (composants standalone)
+- Angular Material
+- Chart.js / ng2-charts
+- Firebase Authentication
+
+**Monitoring**
+- Spring Boot Actuator, Micrometer, Prometheus
+
+---
+
+## Structure du dépôt
+
+```
+ResearchLab_Platform/
+├── backend/
+│   ├── ConfigServer/            # Config Server + dossier myconfig (configuration des services)
+│   ├── registry-service/        # Eureka
+│   ├── gateway-service/         # API Gateway
+│   ├── demo/                    # membre-service
+│   ├── publication-service/
+│   ├── outil-service/
+│   └── evenement-service/
+├── Lab/                         # Frontend Angular
+├── monitoring/                  # Prometheus (docker-compose)
+└── README.md
+```
+
+---
+
+## Lancement
+
+### Prérequis
+- JDK 21
+- Maven (ou le wrapper `mvnw` fourni)
+- MySQL sur le port 3306 (par exemple via XAMPP), utilisateur `root` sans mot de passe
+- Node.js et npm
+
+Les bases de données sont créées automatiquement au démarrage (`createDatabaseIfNotExist=true`).
+
+### 1. Backend — démarrer dans cet ordre
+
+1. **MySQL**
+2. **ConfigServer** (8888)
+3. **registry-service** — Eureka (8761)
+4. **publication-service**, **outil-service**, **evenement-service**
+5. **demo** — membre-service (8081)
+6. **gateway-service** (9000)
+
+Vérifier dans Eureka (http://localhost:8761) que tous les services sont `UP`.
+
+> La configuration est lue depuis le dépôt git `ConfigServer/src/main/resources/myconfig`.
+> Après toute modification d'un fichier de ce dossier : `git add . && git commit`, puis redémarrer le service concerné.
+
+### 2. Frontend
+
+```bash
+cd Lab
+npm install --legacy-peer-deps
+ng serve
+```
+
+Ouvrir http://localhost:4200.
+
+---
+
+## Principaux endpoints (via le gateway, port 9000)
+
+### Membres
+| Méthode | URL | Description |
+|---|---|---|
+| GET | `/membres` | Liste des membres |
+| GET | `/membres/{id}` | Un membre |
+| GET | `/membres/fullmember/{id}` | Membre + publications, outils, événements |
+| POST | `/membres/etudiant` | Créer un étudiant |
+| POST | `/membres/enseignant` | Créer un enseignant |
+| PUT | `/membres/etudiant/{id}` · `/membres/enseignant/{id}` | Modifier |
+| DELETE | `/membres/{id}` | Supprimer |
+| PUT | `/membres/etudiant/{id}/encadrant/{idEns}` | Affecter un encadrant |
+| GET | `/membres/enseignant/{id}/etudiants` | Étudiants encadrés |
+
+### Liaisons
+| Méthode | URL | Description |
+|---|---|---|
+| PUT | `/membres/{idMembre}/publications/{idPub}` | Ajouter un auteur à une publication |
+| PUT | `/membres/{idMembre}/outils/{idOutil}` | Affecter un outil à un membre |
+| PUT | `/membres/{idMembre}/evenements/{idEvt}` | Inscrire un membre à un événement |
+
+### Publications, outils, événements
+| Méthode | URL | Description |
+|---|---|---|
+| GET · POST | `/publications` | Lister · créer |
+| GET · PUT · DELETE | `/publications/{id}` | Lire · modifier · supprimer |
+| GET | `/publications/search/type?type=…` · `/publications/search/annee?annee=…` | Recherches |
+| GET · POST | `/outils` | Lister · créer |
+| GET · PUT · DELETE | `/outils/{id}` | Lire · modifier · supprimer |
+| GET · POST | `/evenements` | Lister · créer |
+| GET · PUT · DELETE | `/evenements/{id}` | Lire · modifier · supprimer |
+| GET | `/evenements/avenir` | Événements à venir |
+
+---
+
+## Auteur
+
+**Molka Dammak** — ENIS
