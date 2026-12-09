@@ -5,6 +5,8 @@ import { ChartDataset, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { MemberService } from '../../services/member-service';
 import { EventService } from '../../services/event-service';
+import { PublicationService } from '../../services/publication-service';
+import { OutilService } from '../../services/outil-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,6 +17,8 @@ import { EventService } from '../../services/event-service';
 export class Dashboard {
   Nb_Members: number = 0;
   Nb_Events: number = 0;
+  Nb_Articles: number = 0;
+  Nb_Tools: number = 0;
 
   private colors = ['#bf0060', '#1e88e5', '#fb8c00', '#43a047', '#8e24aa'];
 
@@ -44,13 +48,25 @@ export class Dashboard {
   constructor(
     private memberService: MemberService,
     private eventService: EventService,
+    private publicationService: PublicationService,
+    private outilService: OutilService,
     private cdr: ChangeDetectorRef
   ) {
+    this.publicationService.getAll().subscribe((list) => {
+      this.Nb_Articles = list.length;
+      this.cdr.detectChanges();
+    });
+
+    this.outilService.getAll().subscribe((list) => {
+      this.Nb_Tools = list.length;
+      this.cdr.detectChanges();
+    });
+
     this.memberService.getAllMembers().subscribe({
       next: (members) => {
         this.Nb_Members = members.length;
-        this.types = [...new Set(members.map((m) => m.type))];
-        this.chartLabels = this.types;
+        this.types = [...new Set(members.map((m) => m.type ?? 'etudiant'))];
+        this.chartLabels = this.types.map((t) => (t === 'enseignant' ? 'Enseignants' : 'Étudiants'));
 
         const counts = this.types.map(
           (type) => members.filter((m) => m.type === type).length

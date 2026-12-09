@@ -1,1 +1,117 @@
-<p>articles works!</p>
+<div class="header">
+  <h2 class="page-title">Publications</h2>
+  <button mat-raised-button color="primary" (click)="nouveau()">+ Ajouter une publication</button>
+</div>
+
+@if (showForm()) {
+  <mat-card appearance="outlined" class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ editId ? 'Modifier la publication' : 'Nouvelle publication' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form #f="ngForm" (ngSubmit)="enregistrer()">
+        <div class="row">
+          <mat-form-field appearance="outline" class="grow">
+            <mat-label>Titre</mat-label>
+            <input matInput name="titre" [(ngModel)]="form.titre" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Type</mat-label>
+            <mat-select name="type" [(ngModel)]="form.type" required>
+              <mat-option value="article">Article</mat-option>
+              <mat-option value="conference">Conférence</mat-option>
+              <mat-option value="chapitre">Chapitre de livre</mat-option>
+              <mat-option value="these">Thèse</mat-option>
+              <mat-option value="poster">Poster</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Date</mat-label>
+            <input matInput type="date" name="date" [(ngModel)]="form.date" required>
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field appearance="outline" class="grow">
+            <mat-label>Lien</mat-label>
+            <input matInput name="lien" [(ngModel)]="form.lien" placeholder="https://...">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="grow">
+            <mat-label>Source PDF</mat-label>
+            <input matInput name="sourcepdf" [(ngModel)]="form.sourcepdf" placeholder="https://.../article.pdf">
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="f.invalid">Enregistrer</button>
+          <button mat-button type="button" (click)="annuler()">Annuler</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}
+
+<table mat-table [dataSource]="publications()">
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>ID</th>
+    <td mat-cell *matCellDef="let p">{{ p.id }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="titre">
+    <th mat-header-cell *matHeaderCellDef>Titre</th>
+    <td mat-cell *matCellDef="let p">{{ p.titre }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef>Type</th>
+    <td mat-cell *matCellDef="let p">{{ p.type }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="date">
+    <th mat-header-cell *matHeaderCellDef>Date</th>
+    <td mat-cell *matCellDef="let p">{{ p.date | date: 'dd/MM/yyyy' }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="liens">
+    <th mat-header-cell *matHeaderCellDef>Liens</th>
+    <td mat-cell *matCellDef="let p">
+      @if (p.lien) {
+        <a mat-icon-button [href]="p.lien" target="_blank" matTooltip="Ouvrir le lien"><mat-icon>link</mat-icon></a>
+      }
+      @if (p.sourcepdf) {
+        <a mat-icon-button [href]="p.sourcepdf" target="_blank" matTooltip="Ouvrir le PDF"><mat-icon>picture_as_pdf</mat-icon></a>
+      }
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let p">
+      <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Ajouter un auteur">
+        <mat-icon>person_add</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        @for (m of membres(); track m.id) {
+          <button mat-menu-item (click)="affecter(p, m)">{{ m.prenom }} {{ m.nom }}</button>
+        }
+      </mat-menu>
+      <button mat-icon-button color="primary" (click)="modifier(p)" matTooltip="Modifier">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="supprimer(p)" matTooltip="Supprimer">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+</table>
+
+@if (publications().length === 0) {
+  <p class="empty">Aucune publication.</p>
+}

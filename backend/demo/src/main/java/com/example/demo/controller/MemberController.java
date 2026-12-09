@@ -10,7 +10,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/membres")
 @AllArgsConstructor
-@CrossOrigin
 public class MemberController {
 
     private final MemberService service;
@@ -43,5 +42,38 @@ public class MemberController {
     @DeleteMapping("/{id}")
     public void deleteMembre(@PathVariable("id") Long id) {
         service.delete(id);
+    }
+
+    // ===== Chapitre 4 =====
+
+    /** Récupérer un membre avec ses publications, outils et événements. */
+    @GetMapping("/fullmember/{id}")
+    public Membre findAFullMember(@PathVariable("id") Long id) {
+        Membre mbr = service.findById(id);
+        mbr.setPubs(service.findPublicationparauteur(id));
+        mbr.setOutils(service.findOutilparmembre(id));
+        mbr.setEvenements(service.findEvenementparmembre(id));
+        return mbr;
+    }
+
+    /** Affecter une publication à un auteur. */
+    @PutMapping("/{idauteur}/publications/{idpub}")
+    public void affecterPublication(@PathVariable("idauteur") Long idauteur,
+                                    @PathVariable("idpub") Long idpub) {
+        service.affecterauteurTopublication(idauteur, idpub);
+    }
+
+    /** Affecter un outil à un membre. */
+    @PutMapping("/{idmembre}/outils/{idoutil}")
+    public void affecterOutil(@PathVariable("idmembre") Long idmembre,
+                              @PathVariable("idoutil") Long idoutil) {
+        service.affecterMembreToOutil(idmembre, idoutil);
+    }
+
+    /** Inscrire un membre à un événement. */
+    @PutMapping("/{idmembre}/evenements/{idevt}")
+    public void affecterEvenement(@PathVariable("idmembre") Long idmembre,
+                                  @PathVariable("idevt") Long idevt) {
+        service.affecterMembreToEvenement(idmembre, idevt);
     }
 }

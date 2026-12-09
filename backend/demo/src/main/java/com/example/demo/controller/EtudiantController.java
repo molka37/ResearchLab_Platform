@@ -10,7 +10,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/membres/etudiant")
 @AllArgsConstructor
-@CrossOrigin
 public class EtudiantController {
 
     private final EtudiantService service;

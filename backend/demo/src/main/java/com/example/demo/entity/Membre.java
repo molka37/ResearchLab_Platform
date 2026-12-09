@@ -1,11 +1,16 @@
 package com.example.demo.entity;
 
+import com.example.demo.bean.EvenementBean;
+import com.example.demo.bean.OutilBean;
+import com.example.demo.bean.PublicationBean;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Date;
 
 @Entity
@@ -35,4 +40,17 @@ public abstract class Membre implements Serializable {
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+
+    // Non persistants : remplis à la demande via Feign (endpoint fullmember)
+    @Transient
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Collection<PublicationBean> pubs;
+
+    @Transient
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Collection<OutilBean> outils;
+
+    @Transient
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Collection<EvenementBean> evenements;
 }

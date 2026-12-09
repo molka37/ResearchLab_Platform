@@ -1,8 +1,7 @@
+// Correspond à l'entité Evenement de evenement-service
 export interface EventModel {
-  id: string;
+  id?: number;
   titre: string;
-  description: string;
-  dateDebut: string;
-  dateFin: string;
+  date: string | null;
   lieu: string;
 }

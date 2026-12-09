@@ -1,4 +1,40 @@
-<h2 class="page-title">Événements</h2>
+<div class="header">
+  <h2 class="page-title">Événements</h2>
+  <button mat-raised-button color="primary" (click)="nouveau()">+ Ajouter un événement</button>
+</div>
+
+@if (showForm()) {
+  <mat-card appearance="outlined" class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ editId ? "Modifier l'événement" : 'Nouvel événement' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form #f="ngForm" (ngSubmit)="enregistrer()">
+        <div class="row">
+          <mat-form-field appearance="outline" class="grow">
+            <mat-label>Titre</mat-label>
+            <input matInput name="titre" [(ngModel)]="form.titre" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Date</mat-label>
+            <input matInput type="date" name="date" [(ngModel)]="form.date" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Lieu</mat-label>
+            <input matInput name="lieu" [(ngModel)]="form.lieu" required>
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="f.invalid">Enregistrer</button>
+          <button mat-button type="button" (click)="annuler()">Annuler</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}
 
 <div class="grid">
   @for (e of events(); track e.id) {
@@ -11,14 +47,28 @@
       </mat-card-header>
 
       <mat-card-content>
-        <p>{{ e.description }}</p>
         <p class="dates">
           <mat-icon>event</mat-icon>
-          {{ e.dateDebut | date: 'dd/MM/yyyy HH:mm' }}
-          →
-          {{ e.dateFin | date: 'dd/MM/yyyy HH:mm' }}
+          {{ e.date | date: 'dd/MM/yyyy' }}
         </p>
       </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Inscrire un membre">
+          <mat-icon>person_add</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          @for (m of membres(); track m.id) {
+            <button mat-menu-item (click)="inscrire(e, m)">{{ m.prenom }} {{ m.nom }}</button>
+          }
+        </mat-menu>
+        <button mat-icon-button color="primary" (click)="modifier(e)" matTooltip="Modifier">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="supprimer(e)" matTooltip="Supprimer">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
     </mat-card>
   } @empty {
     <p>Aucun événement.</p>

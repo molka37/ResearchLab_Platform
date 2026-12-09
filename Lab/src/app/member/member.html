@@ -14,28 +14,38 @@
     <td mat-cell *matCellDef="let item">{{ item.cin }}</td>
   </ng-container>
 
-  <ng-container matColumnDef="name">
+  <ng-container matColumnDef="nom">
     <th mat-header-cell *matHeaderCellDef>Nom</th>
-    <td mat-cell *matCellDef="let item">{{ item.name }}</td>
+    <td mat-cell *matCellDef="let item">{{ item.nom }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="prenom">
+    <th mat-header-cell *matHeaderCellDef>Prénom</th>
+    <td mat-cell *matCellDef="let item">{{ item.prenom }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef>Email</th>
+    <td mat-cell *matCellDef="let item">{{ item.email }}</td>
   </ng-container>
 
   <ng-container matColumnDef="type">
     <th mat-header-cell *matHeaderCellDef>Type</th>
-    <td mat-cell *matCellDef="let item">{{ item.type }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="createDate">
-    <th mat-header-cell *matHeaderCellDef>Date création</th>
-    <td mat-cell *matCellDef="let item">{{ item.createDate }}</td>
+    <td mat-cell *matCellDef="let item">
+      {{ item.type === 'enseignant' ? 'Enseignant' : 'Étudiant' }}
+    </td>
   </ng-container>
 
   <ng-container matColumnDef="actions">
     <th mat-header-cell *matHeaderCellDef>Actions</th>
     <td mat-cell *matCellDef="let item">
-      <a mat-icon-button color="primary" [routerLink]="['/edit-member', item.id]" aria-label="Modifier">
+      <a mat-icon-button [routerLink]="['/member', item.id]" matTooltip="Détails" aria-label="Détails">
+        <mat-icon>visibility</mat-icon>
+      </a>
+      <a mat-icon-button color="primary" [routerLink]="['/edit-member', item.id]" matTooltip="Modifier" aria-label="Modifier">
         <mat-icon>edit</mat-icon>
       </a>
-      <button mat-icon-button color="warn" (click)="deleteMember(item)" aria-label="Supprimer">
+      <button mat-icon-button color="warn" (click)="deleteMember(item)" matTooltip="Supprimer" aria-label="Supprimer">
         <mat-icon>delete</mat-icon>
       </button>
     </td>
@@ -45,3 +55,7 @@
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
 </table>
+
+@if (dataSource.length === 0) {
+  <p class="empty">Aucun membre.</p>
+}

@@ -3,31 +3,112 @@
 
   <form (ngSubmit)="onSubmit()" #form="ngForm">
 
-    <mat-form-field appearance="outline">
-      <mat-label>CIN</mat-label>
-      <input matInput type="number" name="cin" #cin="ngModel"
-             [(ngModel)]="newMember.cin" required min="1">
-      @if (cin.invalid && cin.touched) {
-        <mat-error>Le CIN est obligatoire</mat-error>
-      }
-    </mat-form-field>
+    <!-- Type : choisi à la création, non modifiable ensuite -->
+    <mat-button-toggle-group name="type" [(ngModel)]="type" [disabled]="!!memberId" class="type-toggle">
+      <mat-button-toggle value="etudiant">Étudiant</mat-button-toggle>
+      <mat-button-toggle value="enseignant">Enseignant</mat-button-toggle>
+    </mat-button-toggle-group>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Nom</mat-label>
-      <input matInput type="text" name="name" #name="ngModel"
-             [(ngModel)]="newMember.name" required>
-      @if (name.invalid && name.touched) {
-        <mat-error>Le nom est obligatoire</mat-error>
-      }
-    </mat-form-field>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>CIN</mat-label>
+        <input matInput name="cin" #cin="ngModel" [(ngModel)]="newMember.cin" required>
+        @if (cin.invalid && cin.touched) {
+          <mat-error>Le CIN est obligatoire</mat-error>
+        }
+      </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Type</mat-label>
-      <mat-select name="type" [(ngModel)]="newMember.type" required>
-        <mat-option value="student">Student</mat-option>
-        <mat-option value="teacher">Teacher</mat-option>
-      </mat-select>
-    </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" name="email" #email="ngModel" [(ngModel)]="newMember.email" required email>
+        @if (email.invalid && email.touched) {
+          <mat-error>Email invalide</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Nom</mat-label>
+        <input matInput name="nom" #nom="ngModel" [(ngModel)]="newMember.nom" required>
+        @if (nom.invalid && nom.touched) {
+          <mat-error>Le nom est obligatoire</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Prénom</mat-label>
+        <input matInput name="prenom" #prenom="ngModel" [(ngModel)]="newMember.prenom" required>
+        @if (prenom.invalid && prenom.touched) {
+          <mat-error>Le prénom est obligatoire</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Date de naissance</mat-label>
+        <input matInput type="date" name="dateNaissance" [(ngModel)]="newMember.dateNaissance">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" name="password" [(ngModel)]="newMember.password"
+               [required]="!memberId">
+        @if (memberId) {
+          <mat-hint>Laisser vide pour garder l'actuel</mat-hint>
+        }
+      </mat-form-field>
+    </div>
+
+    @if (type === 'enseignant') {
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Grade</mat-label>
+          <mat-select name="grade" [(ngModel)]="newMember.grade" required>
+            <mat-option value="Professeur">Professeur</mat-option>
+            <mat-option value="Maître de conférences">Maître de conférences</mat-option>
+            <mat-option value="Maître assistant">Maître assistant</mat-option>
+            <mat-option value="Assistant">Assistant</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Établissement</mat-label>
+          <input matInput name="etablissement" [(ngModel)]="newMember.etablissement">
+        </mat-form-field>
+      </div>
+    } @else {
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Diplôme</mat-label>
+          <mat-select name="diplome" [(ngModel)]="newMember.diplome" required>
+            <mat-option value="master">Master</mat-option>
+            <mat-option value="These">Thèse</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date d'inscription</mat-label>
+          <input matInput type="date" name="dateInscription" [(ngModel)]="newMember.dateInscription">
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Sujet</mat-label>
+        <input matInput name="sujet" [(ngModel)]="newMember.sujet">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Encadrant</mat-label>
+        <mat-select name="encadrant" [(ngModel)]="encadrantId">
+          <mat-option [value]="null">— Aucun —</mat-option>
+          @for (e of enseignants; track e.id) {
+            <mat-option [value]="e.id">{{ e.prenom }} {{ e.nom }} ({{ e.grade }})</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
 
     <div class="actions">
       <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">

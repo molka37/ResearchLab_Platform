@@ -1,0 +1,100 @@
+<a mat-button routerLink="/member"><mat-icon>arrow_back</mat-icon> Retour à la liste</a>
+
+@if (erreur) {
+  <p class="erreur">{{ erreur }}</p>
+}
+
+@if (member; as m) {
+  <mat-card appearance="raised" class="profil">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="avatar">
+        {{ m.type === 'enseignant' ? 'school' : 'person' }}
+      </mat-icon>
+      <mat-card-title>{{ m.prenom }} {{ m.nom }}</mat-card-title>
+      <mat-card-subtitle>{{ m.type === 'enseignant' ? 'Enseignant' : 'Étudiant' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="infos">
+        <p><strong>CIN :</strong> {{ m.cin }}</p>
+        <p><strong>Email :</strong> {{ m.email }}</p>
+        @if (m.dateNaissance) {
+          <p><strong>Date de naissance :</strong> {{ m.dateNaissance | date: 'dd/MM/yyyy' }}</p>
+        }
+
+        @if (m.type === 'enseignant') {
+          <p><strong>Grade :</strong> {{ m.grade || '—' }}</p>
+          <p><strong>Établissement :</strong> {{ m.etablissement || '—' }}</p>
+        } @else {
+          <p><strong>Diplôme :</strong> {{ m.diplome || '—' }}</p>
+          <p><strong>Sujet :</strong> {{ m.sujet || '—' }}</p>
+          <p><strong>Encadrant :</strong>
+            {{ m.encadrant ? m.encadrant.prenom + ' ' + m.encadrant.nom : '—' }}
+          </p>
+        }
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <a mat-stroked-button color="primary" [routerLink]="['/edit-member', m.id]">
+        <mat-icon>edit</mat-icon> Modifier
+      </a>
+    </mat-card-actions>
+  </mat-card>
+
+  <div class="sections">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><mat-icon>gradient</mat-icon> Publications ({{ m.pubs?.length ?? 0 }})</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          @for (p of m.pubs; track p.id) {
+            <mat-list-item>
+              <span matListItemTitle>{{ p.titre }}</span>
+              <span matListItemLine>{{ p.type }} · {{ p.date | date: 'dd/MM/yyyy' }}</span>
+            </mat-list-item>
+          } @empty {
+            <p class="vide">Aucune publication.</p>
+          }
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><mat-icon>settings</mat-icon> Outils ({{ m.outils?.length ?? 0 }})</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          @for (o of m.outils; track o.id) {
+            <mat-list-item>
+              <span matListItemTitle>{{ o.source }}</span>
+              <span matListItemLine>{{ o.date | date: 'dd/MM/yyyy' }}</span>
+            </mat-list-item>
+          } @empty {
+            <p class="vide">Aucun outil.</p>
+          }
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title><mat-icon>event_note</mat-icon> Événements ({{ m.evenements?.length ?? 0 }})</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          @for (e of m.evenements; track e.id) {
+            <mat-list-item>
+              <span matListItemTitle>{{ e.titre }}</span>
+              <span matListItemLine>{{ e.lieu }} · {{ e.date | date: 'dd/MM/yyyy' }}</span>
+            </mat-list-item>
+          } @empty {
+            <p class="vide">Aucun événement.</p>
+          }
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MemberForm } from './member-form/member-form';
 import { Member } from './member/member';
+import { MemberDetail } from './member-detail/member-detail';
 import { Dashboard } from './dashboard/dashboard';
 import { Tools } from './tools/tools';
 import { Articles } from './articles/articles';
@@ -10,6 +11,7 @@ import { authGuard } from '../services/auth-guard';
 
 export const routes: Routes = [
   { path: 'member', component: Member, canActivate: [authGuard] },
+  { path: 'member/:id', component: MemberDetail, canActivate: [authGuard] },
   { path: 'add-member', component: MemberForm, canActivate: [authGuard] },
   { path: 'edit-member/:id', component: MemberForm, canActivate: [authGuard] },
   { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
@@ -19,5 +21,4 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: '**', redirectTo: 'login' },
-
 ];

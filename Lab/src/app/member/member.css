@@ -1,3 +1,12 @@
 .add-btn {
   margin-bottom: 16px;
 }
+
+table {
+  width: 100%;
+}
+
+.empty {
+  margin-top: 16px;
+  color: #777;
+}

@@ -17,6 +17,7 @@ public class EnseignantService {
 
     private final EnseignantDao enseignantDao;
     private final EtudiantDao etudiantDao;
+    private final MemberService memberService;
 
     public Enseignant add(Enseignant e) {
         return enseignantDao.save(e);
@@ -60,6 +61,8 @@ public class EnseignantService {
         Enseignant ens = findById(id);
         // détacher les étudiants encadrés pour éviter l'erreur de clé étrangère
         etudiantDao.findByEncadrantId(id).forEach(e -> e.setEncadrant(null));
+        // supprimer ses liens (publications, outils, événements)
+        memberService.supprimerLiens(id);
         enseignantDao.delete(ens);
     }
 }

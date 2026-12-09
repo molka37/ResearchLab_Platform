@@ -1,1 +1,16 @@
-global: xxxx
+spring:
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
+# Par défaut Resilience4j coupe un appel Feign après 1 s : on laisse 5 s
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 5s
+
+eureka:
+  instance:
+    prefer-ip-address: true

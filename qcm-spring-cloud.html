@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QCM – Architecture microservices avec Spring Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=eBidI-i8uc7FhvCcT_8iYtcTfDhhTx5p_B4Wm15y4xqBDr_fBeB_7_mRCY1bEU6gZQj19J92KE2EYHT1QdcKj4AcuhXqFIz8FRi5MsisSLScdH9va6Jv6euJ4jqhevZ7PPrv9CAGSvId0amL94k_ozS8cgttU0KVZxTBeRozDfTX-KRSJlImsDncasGDlXyx0rjW4RHF2cmW7Uj9HzyC1QMiZVNiJBKIR3vnvwFwTQTML3UvOMZUsW5uSxSlCmuomRe3QLnzvgg-c0lkoLefY3jv4xHCLcV6Bs1jrV4lyqtNhOE9V-LC5_6QbAUMxwg35hXNWBpd4NypiSNUpAIu7xRhwlRfTQB6vLVRHeRfFw7eCEdW138ZL_PUs_RqVlDxlliQxcK5QDAejVZX5Z_qs4b9jkonx10sKE4oJF7PAfnnifQQPejymq0iZRMSfL2ngJ7uxOmcx3aXArp6z5U0fArHLhfgznzr5aKD2RFp6HB55oVsxykCjvdBuwzwa0OMpUwqhX0jDUvkn5JM45EN8x3jP4Wdgp12qdZvP_NaFEojxab5z-arVgtO_qn0i4kKqMFQNgbB12uG8QG9M0xRIcRp1wJIrdoC-cr9pdidUOGGolxNeq0Q3sOrmF0bFnPYlNATyGxhXkBVIwXGT0X1NcDcUmV99zt3IRVYNIhA8heQSamEdAYcXTyrHYb8TdO0FwQ-MYcIhw-1NXvV5DJsVDNCvBqvGkOL_YgMUXfd5-gJXD0iJN3yFt2hqoF0fa8yslAsIXFMXX247gt3AWa8pcH_XdrrqviUEQn9rvuMF7iKlxrJWU_L2rFyJUGyYOR2ZRqxViRf3tb5QyfWpJsyYJO1genGyfHP2yuKlRIWs_52uqvLpoHWApMSIBP4488snjcJAkLCYyB_qDDzNA12DSirm7J5KFbjLUK-_Wve3kGrfXthh1b6byZyQRh4eJHcz939nPW4JjBxnc-CEn83CMYSq6smMR5lbvYY1VORKz0GFY8sjvauJlr988P8UBuADX8mzFH8t-RjNI60z4ng1rcrYO5o-_uGpNIiuxmscoM_Qs55watkObGKKa0u0yc0yjcjbEXc7P3D4Cj0-9QOqK_8KvU6zyWluutarG3nkmAT99JtgeiEwrgU5I28gd3TK5yrbk80wAav5tAS6LA2q7PEL1A7SuXzdYYPIBG_vNWcIIAOEThgww8d4v1Lcao4KLrIg-KoQ2_KO08IE2YtKm7TcmhpW_2Fa4RF7K_BsUfQ0EpeR5T4RP9nDTbPCrUS6GhyCD1nWYF5eG1OTlh5iULFiGmakVqhpGQfebUaVg8C8cAGdTNfeRXXSPe4mqODzbjS_VNJJAhvY-AZGLmAeJ9z5vIGSf8iDJea4XXzl6eqBZCifaiFz-pvSWQ4HbFQ4NAGSipjrToZQ3NmFpTTVZLaApqLCA-mU1Rc-JuINN9x0oQx_hyMOdLL-l1MCIyxJ61rEYUn77XUd-g3zcSfIf4oRnKzTxfrTp3AsgXTHD8haOoX0aMfQ_6iulrLFg77dR4mpTVmxseF90hX5Xu-sqFSglJsvfsywwkHCIotObYhTI5hiTd7DcHuGpdr-Zti9GwqHzmM4fKReCyI1GuSq-vz97i4efX5Tdu7XnJo97gX_FMNmd171nsqLe0utsfV4DPTzo2dLjz0aXkolkgnhPB4pMfiPWYmZzLUhXFi-HDhL2goHLw-v0Npny0ELmgW" nonce="82b6563ee6e15b4fb669c6a1b8904b8f" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTY2NzliY2MyNDUmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODgyMzY5NTIzODU3OTgyNzc5JnRoPTFhMWY4NTFiZDU5Mzg1M2Imdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD1mX213b3NjZHZyMCZ6dyZzYWRkYmF0PUFOR2pkSl9MRUNOb0wtZWJSWXRQQjVmNUZqdzlOeEcxeTJoU24tQkxvd19CSHUwWGgxbE5QeDBRTzduOWdObk9fLWdJcnI0MTdQR1lQblE3UTNtSzBGLU1sXzRGbWt1dmQ2d0wwMVk0U3JDcE5aeHdzNktEQlQwVzZYN3N6RzZrSTdfSGx0MkN4NjBTU1NGY1hNUmFld1lpZ1BvWU9wcnIteTV0cmZhM19GbzJUTFJId3VrSHRKa00zV0E2VzQwMnYtMGhqTGFuRXJfTWxjRjR0LXhzbWVmY2pjYlJQMHBfdkVBTDRpMFFBTkZTc3BhdlRfYXpWRks3c0pGR0VTekgxNjNfUEREajFlY1ZGRER0cEMzdDhyN3B6RU1VdExBS2t4NDNZWE1KRFIwTGhsWGxYWkJiT1QwVmpyMDBIZ3hrTV9IbGV0WHFNYm1uN1A2NllyODVuaTRzQ1hnLXJ3b3J4V0RQYkFMSGIwaUd1YTRVOVVzMVIyX0N2a0xfZXdQRjFLWUhXbm42UDlMTGQxN2tmWkIzTHRLZTlFbUMwLU1MRFZxejNGZTJ3OTAyelFxM1FpSW1meDk0OEN5NWwtMTV0YzlieGJNaGtaamhIY2dtbnZpcG5hd2tXN0RmVFpJS1o4VXpwaWp0NFlTR2hLZGEyNVVwNHVDV1N1OF9kcTFlQVlEbFNmN1p0OHhkQl9ZbG1Bd21wYjV4NUFPc1N6N3hRTm16RmJBVDhKVnZpa0o4LVpMRG1zSW83VWRNSm5xeUd1LWhTMXM3YjNaMTFwZ3VUVE5TY2lOZDl3RXNDZ3ZuTEJmWUp2M3JPcHMzMkFVVUxZajlMUnp5ZUhta01VMExteUhEdHRsT1Etc3JNNmZfZ0lmNlZiaTFHWUZmNUFMVThLZC1yLUcxQ3QtQ2FyU0kxS1JiTzFkbEo0S2twazFQWl80UkFtVmt5bzVTTm5uei1uUjhGQnYzckI3WGJXRmtlbEFmYTRkdVE0MGFMVzBxVVA4cFlsUUc3X3VOYk5RYzNsSjZJM05sOXA4RU5LUjB2N3lLOHRCRlppcEVpeldXVVV0dllWYy1XdGV4VEFtMjFXeXZXTnRDYWIxS2NyNUx3SU1tNE01czhrendDamtqYm9PSGFSX0hJeUVrMnRCVHVhVjhlQ0JQdGtXLTlMS0N1MW9PZWpHak1UNjZVYXoyY1ctT0lCSWZHUkhCSU9wT0hDZEdQVWpFZ1lXa1kwWEIyYVdUYWltZ0o1RmxadllRTC1fMEs0TFlVVjNtZDcwLWtZT2l3Sk5TenUxSzJ3NTNab2ZEYk9KcDdfbTA2d3o0X1dNNlNhTVpYQlJEUDBvZWxyaUYtR0RTSEhnRVRPbExuSEYxMlRlZ3lUc0ZjeFJLSk5ZY2JIQWUwMFg3dVFrQ0xMS1dWZnE3d2c"/><style>
+:root {
+  --bg: #F6F8F5;
+  --surface: #FFFFFF;
+  --ink: #1D2A24;
+  --muted: #5A6862;
+  --line: #D6DED8;
+  --accent: #3B7F2C;
+  --accent-soft: #E6F1E1;
+  --ok: #2E7D32;
+  --ok-soft: #E3F2E4;
+  --ko: #B3402A;
+  --ko-soft: #F8E4DF;
+  --code-bg: #EEF2EF;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131A16;
+    --surface: #1B241F;
+    --ink: #E5ECE7;
+    --muted: #9AA9A1;
+    --line: #2F3B34;
+    --accent: #7CC566;
+    --accent-soft: #24331F;
+    --ok: #7CC97F;
+    --ok-soft: #1F3321;
+    --ko: #EE8B74;
+    --ko-soft: #3A221C;
+    --code-bg: #24302A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131A16; --surface: #1B241F; --ink: #E5ECE7; --muted: #9AA9A1;
+  --line: #2F3B34; --accent: #7CC566; --accent-soft: #24331F;
+  --ok: #7CC97F; --ok-soft: #1F3321; --ko: #EE8B74; --ko-soft: #3A221C;
+  --code-bg: #24302A; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.3rem; line-height: 1.35; margin: 0 0 1.25rem; font-weight: 600; }
+p { margin: 0 0 1rem; }
+.muted { color: var(--muted); }
+code {
+  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-size: .88em;
+  background: var(--code-bg);
+  padding: .1em .35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Architecture strip: the three components of the chapter */
+.stack { display: flex; gap: .5rem; margin: 0 0 1.75rem; }
+.brick {
+  flex: 1; padding: .55rem .7rem; border: 1.5px solid var(--line);
+  border-radius: 8px; background: var(--surface); color: var(--muted);
+  font-size: .9rem; font-weight: 600; text-align: center;
+  transition: border-color .25s, color .25s, background .25s;
+}
+.brick small { display: block; font-weight: 400; font-size: .8rem; }
+.brick.current { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
+.brick.done { border-color: var(--accent); color: var(--accent); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+label.field { display: block; font-weight: 600; margin-bottom: .4rem; }
+input[type="text"] {
+  width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1.5px solid var(--line); border-radius: 8px; padding: .65rem .8rem;
+}
+input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+.progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--muted); font-size: .95rem; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 1.5rem; }
+.bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+
+.options { display: grid; gap: .6rem; margin: 0; padding: 0; border: 0; }
+.opt {
+  display: flex; gap: .75rem; align-items: flex-start; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 10px; padding: .8rem .9rem;
+  background: var(--surface);
+}
+.opt:hover { border-color: var(--muted); }
+.opt input { margin-top: .3rem; accent-color: var(--accent); flex-shrink: 0; }
+.opt.checked { border-color: var(--accent); background: var(--accent-soft); }
+
+.nav { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+button {
+  font: inherit; font-weight: 600; border-radius: 8px; padding: .65rem 1.2rem;
+  cursor: pointer; border: 1.5px solid var(--accent);
+}
+.primary { background: var(--accent); color: var(--surface); }
+.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, .opt:focus-within, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.score { font-size: 3rem; font-weight: 700; line-height: 1; margin: .5rem 0; color: var(--accent); }
+.review { margin-top: 2rem; display: grid; gap: 1rem; }
+.item { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; background: var(--surface); border-left-width: 5px; }
+.item.ok { border-left-color: var(--ok); }
+.item.ko { border-left-color: var(--ko); }
+.item h3 { font-size: 1.02rem; margin: 0 0 .5rem; }
+.ans { margin: .2rem 0; font-size: .97rem; }
+.ans.ok { color: var(--ok); }
+.ans.ko { color: var(--ko); }
+.expl { margin: .6rem 0 0; padding: .6rem .8rem; background: var(--bg); border-radius: 8px; font-size: .95rem; }
+.hidden { display: none; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.55rem; }
+  .brick small { display: none; }
+  .panel { padding: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Architecture microservices avec Spring Cloud</h1>
+  <p class="muted">QCM du chapitre 3 : 12 questions, une seule bonne réponse par question.</p>
+
+  <div class="stack" aria-hidden="true">
+    <div class="brick" id="b-config">Config Server<small>questions 1 à 5</small></div>
+    <div class="brick" id="b-eureka">Eureka<small>questions 6 à 8</small></div>
+    <div class="brick" id="b-gateway">API Gateway<small>questions 9 à 12</small></div>
+  </div>
+
+  <!-- Start screen -->
+  <section id="start" class="panel">
+    <label class="field" for="name">Nom et prénom</label>
+    <input type="text" id="name" autocomplete="name" placeholder="Ex. : Ben Ali Sami">
+    <p class="muted" style="margin-top:.75rem">Vous pouvez revenir sur une question tant que vous n'avez pas terminé. La correction s'affiche à la fin.</p>
+    <div class="nav" style="justify-content:flex-end">
+      <button class="primary" id="startBtn" disabled>Commencer le QCM</button>
+    </div>
+  </section>
+
+  <!-- Question screen -->
+  <section id="quiz" class="panel hidden" aria-live="polite">
+    <div class="progress"><span id="qcount"></span><span id="answered"></span></div>
+    <div class="bar"><span id="barFill"></span></div>
+    <h2 id="qtext"></h2>
+    <fieldset class="options" id="options"></fieldset>
+    <div class="nav">
+      <button class="secondary" id="prevBtn">Question précédente</button>
+      <button class="primary" id="nextBtn">Question suivante</button>
+    </div>
+  </section>
+
+  <!-- Result screen -->
+  <section id="result" class="hidden">
+    <div class="panel">
+      <p id="who" class="muted" style="margin:0"></p>
+      <p class="score" id="scoreVal"></p>
+      <p id="scoreMsg" style="margin:0"></p>
+      <div class="nav" style="justify-content:flex-start">
+        <button class="secondary" id="restartBtn">Recommencer</button>
+      </div>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [
+  { s: "config", q: "Quel est le rôle du service de configuration (Spring Cloud Config Server) dans l’architecture ?",
+    o: ["Router les requêtes des clients vers les instances des microservices",
+        "Centraliser les fichiers de configuration des microservices dans un répertoire Git",
+        "Enregistrer les instances des microservices pour qu’elles soient découvertes",
+        "Stocker les données métier de chaque microservice"],
+    a: 1, e: "Le Config Server externalise les fichiers de configuration dans un endroit centralisé (un répertoire Git), ce qui facilite leur maintenance sans redéployer chaque microservice." },
+  { s: "config", q: "Quelle annotation active le serveur de configuration dans la classe principale du projet ConfigService ?",
+    o: ["<code>@EnableEurekaServer</code>", "<code>@EnableDiscoveryClient</code>", "<code>@EnableConfigServer</code>", "<code>@EnableConfigClient</code>"],
+    a: 2, e: "<code>@EnableConfigServer</code> active et expose le service de configuration. <code>@EnableEurekaServer</code> concerne le registre, et <code>@EnableDiscoveryClient</code> les clients Eureka." },
+  { s: "config", q: "Dans le fichier <code>application.properties</code> du microservice Membre, quelle propriété lui permet de charger sa configuration depuis le Config Server ?",
+    o: ["<code>spring.cloud.config.server.git.uri=http://localhost:8888</code>",
+        "<code>spring.config.import=configserver:http://localhost:8888</code>",
+        "<code>eureka.client.service-url=http://localhost:8888</code>",
+        "<code>server.port=8888</code>"],
+    a: 1, e: "Côté client, <code>spring.config.import=configserver:…</code> indique où récupérer la configuration. La propriété <code>git.uri</code> se place côté serveur, pour désigner le répertoire Git." },
+  { s: "config", q: "Comment le Config Server identifie-t-il le fichier de configuration propre au microservice Membre dans le répertoire Git ?",
+    o: ["Grâce au port du microservice",
+        "Grâce à la valeur de <code>spring.application.name</code> (membre-service)",
+        "Grâce à l’adresse IP du microservice",
+        "Grâce à l’annotation <code>@SpringBootApplication</code>"],
+    a: 1, e: "Le fichier <code>membre-service.properties</code> est associé au microservice dont <code>spring.application.name</code> vaut membre-service. On peut le vérifier avec <code>http://localhost:8888/membre-service/master</code>." },
+  { s: "config", q: "Après avoir créé ou modifié un fichier dans le répertoire myconfig, que faut-il faire pour que le Config Server prenne en compte la nouvelle version ?",
+    o: ["Redémarrer tous les microservices métiers",
+        "Exécuter <code>git add .</code> puis <code>git commit</code>",
+        "Copier le fichier dans <code>src/main/resources</code> de chaque microservice",
+        "Changer le port du Config Server"],
+    a: 1, e: "Le répertoire de configuration est un dépôt Git : le Config Server sert la version commitée sur la branche indiquée (<code>default-label</code>). Sans commit, la modification n’est pas visible." },
+  { s: "eureka", q: "Quelle est la motivation principale du service d’enregistrement Eureka ?",
+    o: ["Éviter le couplage fort entre microservices, qui n’ont plus besoin de connaître les IP et ports des autres",
+        "Chiffrer les communications entre microservices",
+        "Stocker les fichiers de configuration",
+        "Remplacer la base de données des microservices"],
+    a: 0, e: "Eureka joue le rôle d’annuaire : chaque instance s’y enregistre (nom, IP, port), et les autres services la découvrent par son nom, sans adresse codée en dur." },
+  { s: "eureka", q: "Pourquoi place-t-on <code>eureka.client.register-with-eureka=false</code> dans la configuration du registry-service ?",
+    o: ["Pour interdire aux microservices métiers de s’enregistrer",
+        "Pour que le serveur Eureka ne s’enregistre pas lui-même comme client",
+        "Pour désactiver l’interface web d’Eureka",
+        "Pour empêcher Eureka de lire sa configuration depuis le Config Server"],
+    a: 1, e: "Par défaut, une application Eureka est aussi cliente. Sur le serveur, on désactive l’auto-enregistrement (<code>register-with-eureka</code>) et la récupération du registre (<code>fetch-registry</code>)." },
+  { s: "eureka", q: "Quelle annotation ajoute-t-on dans la classe principale d’un microservice métier pour qu’il s’enregistre auprès d’Eureka ?",
+    o: ["<code>@EnableEurekaServer</code>", "<code>@EnableConfigServer</code>", "<code>@EnableDiscoveryClient</code>", "<code>@EnableGateway</code>"],
+    a: 2, e: "<code>@EnableDiscoveryClient</code> s’utilise sur les clients (microservices métiers, Gateway). <code>@EnableEurekaServer</code> est réservé au serveur d’enregistrement." },
+  { s: "gateway", q: "Quelle est la différence entre une API Gateway et un Load Balancer ?",
+    o: ["Le Load Balancer répartit le trafic entre les instances d’un même service, alors que la Gateway route les requêtes vers différentes API",
+        "La Gateway stocke les données, alors que le Load Balancer les affiche",
+        "Il n’y a aucune différence : ce sont deux noms pour le même composant",
+        "Le Load Balancer gère l’authentification, alors que la Gateway répartit la charge"],
+    a: 0, e: "Le Load Balancer distribue le trafic entre des instances identiques. La Gateway est un point d’entrée qui route vers des services différents et assure d’autres fonctions (sécurité, limitation de débit, cache, logs)." },
+  { s: "gateway", q: "Qu’est-ce qui distingue la Reactive Gateway de la Gateway MVC dans Spring Cloud ?",
+    o: ["Elle utilise un thread dédié par requête, du début à la fin",
+        "Elle repose sur Spring WebFlux et Netty, avec un traitement non bloquant et asynchrone",
+        "Elle ne peut pas être utilisée avec Eureka",
+        "Elle s’exécute uniquement dans Tomcat"],
+    a: 1, e: "La Reactive Gateway est non bloquante : un nombre limité de threads traite les requêtes de façon asynchrone. La Gateway MVC est synchrone et basée sur des conteneurs de servlets comme Tomcat." },
+  { s: "gateway", q: "Dans une route Gateway, que signifie l’URI <code>lb://MEMBRE-SERVICE</code> ?",
+    o: ["La requête est envoyée à une adresse IP fixe déclarée dans le fichier YAML",
+        "La Gateway résout le nom MEMBRE-SERVICE via le registre et répartit la charge entre ses instances",
+        "La requête est redirigée vers le Config Server",
+        "Le service MEMBRE-SERVICE est appelé en local, sans réseau"],
+    a: 1, e: "Le préfixe <code>lb://</code> (load balancing) indique de chercher les instances du service dans le registre et d’en choisir une, ce qui évite de coder en dur IP et ports." },
+  { s: "gateway", q: "Avec le routage dynamique (<code>DiscoveryClientRouteDefinitionLocator</code>), quelle URL permet d’obtenir la liste des membres via la Gateway (port 9000) ?",
+    o: ["<code>http://localhost:9000/membres</code>",
+        "<code>http://localhost:8081/membres</code>",
+        "<code>http://localhost:9000/MEMBRE-SERVICE/membres</code>",
+        "<code>http://localhost:8761/MEMBRE-SERVICE/membres</code>"],
+    a: 2, e: "En routage dynamique, le nom du microservice figure dans l’URL : la Gateway l’extrait et interroge Eureka pour trouver une instance. Aucune route n’est à déclarer, quel que soit le nombre de microservices." }
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+const answers = new Array(QUESTIONS.length).fill(null);
+let current = 0;
+const $ = id => document.getElementById(id);
+
+$("name").addEventListener("input", e => { $("startBtn").disabled = e.target.value.trim().length < 2; });
+$("name").addEventListener("keydown", e => { if (e.key === "Enter" && !$("startBtn").disabled) start(); });
+$("startBtn").addEventListener("click", start);
+
+function start() {
+  $("start").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();
+}
+
+function updateStack(section, finished) {
+  const order = ["config", "eureka", "gateway"];
+  const idx = order.indexOf(section);
+  order.forEach((s, i) => {
+    const el = $("b-" + s);
+    el.classList.remove("current", "done");
+    if (finished || i < idx) el.classList.add("done");
+    else if (i === idx) el.classList.add("current");
+  });
+}
+
+function render() {
+  const item = QUESTIONS[current];
+  $("qcount").textContent = `Question ${current + 1} sur ${QUESTIONS.length}`;
+  const n = answers.filter(a => a !== null).length;
+  $("answered").textContent = `${n} réponse${n > 1 ? "s" : ""} donnée${n > 1 ? "s" : ""}`;
+  $("barFill").style.width = `${(n / QUESTIONS.length) * 100}%`;
+  $("qtext").innerHTML = item.q;
+  const box = $("options");
+  box.innerHTML = "";
+  item.o.forEach((txt, i) => {
+    const lab = document.createElement("label");
+    lab.className = "opt" + (answers[current] === i ? " checked" : "");
+    lab.innerHTML = `<input type="radio" name="opt" value="${i}" ${answers[current] === i ? "checked" : ""}><span><strong>${LETTERS[i]}.</strong> ${txt}</span>`;
+    lab.querySelector("input").addEventListener("change", () => { answers[current] = i; render(); });
+    box.appendChild(lab);
+  });
+  $("prevBtn").disabled = current === 0;
+  const last = current === QUESTIONS.length - 1;
+  $("nextBtn").textContent = last ? "Terminer et voir mon score" : "Question suivante";
+  $("nextBtn").disabled = last && n < QUESTIONS.length;
+  updateStack(item.s, false);
+}
+
+$("prevBtn").addEventListener("click", () => { if (current > 0) { current--; render(); } });
+$("nextBtn").addEventListener("click", () => {
+  if (current < QUESTIONS.length - 1) { current++; render(); }
+  else showResult();
+});
+
+function showResult() {
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  updateStack("gateway", true);
+  const score = answers.reduce((s, a, i) => s + (a === QUESTIONS[i].a ? 1 : 0), 0);
+  $("who").textContent = $("name").value.trim();
+  $("scoreVal").textContent = `${score} / ${QUESTIONS.length}`;
+  const pct = score / QUESTIONS.length;
+  $("scoreMsg").textContent = pct >= 0.85 ? "Très bonne maîtrise de l’architecture."
+    : pct >= 0.6 ? "Bonne base. Relisez les explications des questions manquées."
+    : "Reprenez le chapitre, en particulier les rôles du Config Server, d’Eureka et de la Gateway.";
+  const rev = $("review");
+  rev.innerHTML = "";
+  QUESTIONS.forEach((item, i) => {
+    const ok = answers[i] === item.a;
+    const div = document.createElement("div");
+    div.className = "item " + (ok ? "ok" : "ko");
+    div.innerHTML = `<h3>${i + 1}. ${item.q}</h3>
+      <p class="ans ${ok ? "ok" : "ko"}">Votre réponse : ${LETTERS[answers[i]]}. ${item.o[answers[i]]}${ok ? " (correcte)" : ""}</p>
+      ${ok ? "" : `<p class="ans ok">Bonne réponse : ${LETTERS[item.a]}. ${item.o[item.a]}</p>`}
+      <p class="expl">${item.e}</p>`;
+    rev.appendChild(div);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("restartBtn").addEventListener("click", () => {
+  answers.fill(null); current = 0;
+  $("result").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();
+  window.scrollTo({ top: 0 });
+});
+</script>
+</body>
+</html>
